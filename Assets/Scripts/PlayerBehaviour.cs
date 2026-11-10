@@ -37,18 +37,15 @@ public class PlayerBehaviour : MonoBehaviour
         }
         if (Input.GetKey(KeyCode.B))
         {
-            // Load battle scene
-            SceneManager.LoadScene(1);
+            // Load battle scene if touching grass
+            if (TouchingGrass)
+            {
+                SceneManager.LoadScene(1);
+            }
         }
     }
 
-    void OnTriggerEnter2D(Collider2D Other)
-    {
-        if (Other.CompareTag("TallGrass"))
-        {
-            TouchingGrass = true;
-        }
-    }
+    void OnTriggerEnter2D(Collider2D Other) => TouchingGrass = Other.CompareTag("TallGrass");
 
     void OnTriggerExit2D(Collider2D Other)
     {

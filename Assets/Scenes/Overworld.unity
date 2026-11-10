@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec2199c05cbae8e43b7812f1a89ff609, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBehaviour
-  MovementSpeed: 3
+  MovementSpeed: 4
   TouchingGrass: 0
 --- !u!61 &207209651
 BoxCollider2D:
@@ -313,9 +313,13 @@ Animation:
   m_Enabled: 1
   serializedVersion: 4
   m_Animation: {fileID: 0}
-  m_Animations: []
+  m_Animations:
+  - {fileID: 7400000, guid: d8602fde0527fc344a56700e840b96f3, type: 2}
+  - {fileID: 7400000, guid: b3fa57e1927bcfd43ac9694b0ecedee0, type: 2}
+  - {fileID: 7400000, guid: ecb1cc5d96135b040ab7f5411fa21e4b, type: 2}
+  - {fileID: 7400000, guid: 0efc36a69ad9ae14cb7b9fb719690750, type: 2}
   m_WrapMode: 0
-  m_PlayAutomatically: 1
+  m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
@@ -329,7 +333,7 @@ Animator:
   m_GameObject: {fileID: 207209647}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 5b93128f977044c42bb0aa5e3a479e53, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -2454,8 +2458,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 204}
-  m_SizeDelta: {x: 353.691, y: 50}
+  m_AnchoredPosition: {x: -0.0024872, y: 204}
+  m_SizeDelta: {x: 898.01, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1816292159
 MonoBehaviour:

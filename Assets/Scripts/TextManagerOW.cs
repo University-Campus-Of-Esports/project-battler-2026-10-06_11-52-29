@@ -17,7 +17,7 @@ public class TextManager : MonoBehaviour
     {
         if (Player.TouchingGrass)
         {
-            GrassText.text = "is touching grass";
+            GrassText.text = "is touching grass - press B to start battle";
         }
         else
         {
