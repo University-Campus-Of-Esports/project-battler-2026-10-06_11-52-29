@@ -133,7 +133,6 @@ GameObject:
   - component: {fileID: 207209651}
   - component: {fileID: 207209652}
   - component: {fileID: 207209653}
-  - component: {fileID: 207209654}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -230,6 +229,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBehaviour
   MovementSpeed: 4
   TouchingGrass: 0
+  PlayerAnimation: {fileID: 207209653}
 --- !u!61 &207209651
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -312,7 +312,7 @@ Animation:
   m_GameObject: {fileID: 207209647}
   m_Enabled: 1
   serializedVersion: 4
-  m_Animation: {fileID: 0}
+  m_Animation: {fileID: 7400000, guid: d8602fde0527fc344a56700e840b96f3, type: 2}
   m_Animations:
   - {fileID: 7400000, guid: d8602fde0527fc344a56700e840b96f3, type: 2}
   - {fileID: 7400000, guid: b3fa57e1927bcfd43ac9694b0ecedee0, type: 2}
@@ -323,28 +323,6 @@ Animation:
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
---- !u!95 &207209654
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 207209647}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5b93128f977044c42bb0aa5e3a479e53, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &343973857
 GameObject:
   m_ObjectHideFlags: 0

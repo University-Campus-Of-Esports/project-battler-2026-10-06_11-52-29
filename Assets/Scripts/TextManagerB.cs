@@ -1,9 +1,11 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TextManagerB : MonoBehaviour
 {
-    public TextMeshProUGUI PlayerHPText, EnemyHPText, DialogueBox;
+    public TextMeshProUGUI PlayerHPText, EnemyHPText, DialogueBox, ItemButtonText;
+    public Slider PlayerHPBar, EnemyHPBar;
     public BattleSystem BattleSystem;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,6 +28,8 @@ public class TextManagerB : MonoBehaviour
     public void UpdateHPDialogue()
     {
         UpdateDialogue(PlayerHPText, $"{BattleSystem.PlayerHP}/{BattleSystem.PlayerMaxHP} HP");
+        PlayerHPBar.value = BattleSystem.PlayerHP;
         UpdateDialogue(EnemyHPText, $"{BattleSystem.EnemyHP}/{BattleSystem.EnemyMaxHP} HP");
+        EnemyHPBar.value = BattleSystem.EnemyHP;
     }
 }

@@ -8,6 +8,7 @@ public class PlayerBehaviour : MonoBehaviour
 {
     public float MovementSpeed = 2.0f;
     [HideInInspector] public bool TouchingGrass = false;
+    public Animation PlayerAnimation;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,6 +23,7 @@ public class PlayerBehaviour : MonoBehaviour
         if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
         {
             transform.position = new Vector2(transform.position.x, transform.position.y - (MovementSpeed * Time.deltaTime));
+            //PlayerAnimation.
         }
         if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
         {
