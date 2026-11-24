@@ -15,7 +15,7 @@ public class BattleSystem : MonoBehaviour
     public int PlayerAT = 5, EnemyAT = 5;
     public int PlayerDF = 5, EnemyDF = 5;
     [HideInInspector] public int EnemyMercy = 0;
-    public Slider PlayerHPBar, EnemyHPBar;
+    public Slider PlayerHPBar, EnemyHPBar, EnemyMercyBar;
     public enum Turn
     {
         PlayerTurn, EnemyTurn
@@ -45,7 +45,7 @@ public class BattleSystem : MonoBehaviour
     {
         ChangeButtonState(false);
         Debug.Log($"{PlayerName} attacked {EnemyName}.");
-        int Damage = (PlayerAT - EnemyDF);
+        int Damage = (PlayerAT - (EnemyDF / 2));
         if (Damage <= 0)
         {
             Damage = 1;
@@ -149,7 +149,7 @@ public class BattleSystem : MonoBehaviour
         {
             //Enemy attacks
             Debug.Log($"{EnemyName} attacked {PlayerName}.");
-            int Damage = (EnemyAT - PlayerDF);
+            int Damage = (EnemyAT - (PlayerDF / 2));
             TextManager.UpdateDialogue(TextManager.DialogueBox, $"{EnemyName} attacked {PlayerName}. {Damage} damage.");
             PlayerHP -= Damage;
             TextManager.UpdateHPDialogue();
