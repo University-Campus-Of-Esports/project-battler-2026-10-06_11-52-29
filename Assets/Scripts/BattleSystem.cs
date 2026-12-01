@@ -1,15 +1,20 @@
+using System;
 using System.Collections;
 using System.Runtime.CompilerServices;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BattleSystem : MonoBehaviour
 {
+    public SpriteRenderer EnemyRenderer;
+    public int Stage = 0;
     public float DelayTime = 2.0f;
     public string PlayerName = "Player", EnemyName = "Enemy";
     public int PlayerMaxHP = 20, EnemyMaxHP = 20;
+    public string EnemyArchetype = "neutral";
     public int PlayerHealAmount = 20, PlayerSprayTotal = 5;
     [HideInInspector] public int PlayerHP, EnemyHP, PlayerOriginalDF;
     public int PlayerAT = 5, EnemyAT = 5;
@@ -25,12 +30,32 @@ public class BattleSystem : MonoBehaviour
     private readonly IEnumerator Coroutine;
     private Turn CurrentTurn = Turn.PlayerTurn;
 
+    // Stored as {Name, Graphic, HP, ATK, DEF, Archetype}
+    private object[,] Creatures =
+    {
+        { "Sowbloom", "sowbloom_0", 10, 3, 2, "neutral" },
+        { "Pubble", "pubble_0", 8, 5, 3, "merciful" },
+        { "Onyun", "onyun_0", 12, 5, 2, "neutral" },
+        { "Barnbirde", "barnbirde_0", 15, 6, 5, "violent" },
+        { "Stickler", "stickler_0", 20, 10, 2, "violent" },
+        { "Guise", "guise_0", 22, 6, 4, "merciful" },
+        { "Ohmvolt", "ohmvolt_0", 20, 8, 8, "neutral" },
+        { "Beatz", "beatz_0", 18, 6, 10, "merciful" },
+        { "Verodent", "verodent_0", 22, 10, 12, "violent" },
+        { "Volcanis", "volcanis_0", 30, 12, 14, "neutral" }
+    };
+        
+    
     void Start()
     {
-        PlayerHP = PlayerMaxHP;
-        EnemyHP = EnemyMaxHP;
-        TextManager.PlayerHPBar.maxValue = PlayerMaxHP;
-        TextManager.EnemyHPBar.maxValue = EnemyMaxHP;
+        EnemyName = Creatures[Stage, 0].ToString();
+        // EnemyRenderer.sprite = Creatures[Stage, 1].ConvertTo(U
+        EnemyMaxHP = Convert.ToInt32(Creatures[Stage, 2]);
+        EnemyAT = Convert.ToInt32(Creatures[Stage, 3]);
+        EnemyDF = Convert.ToInt32(Creatures[Stage, 4]);
+        EnemyArchetype = Creatures[Stage, 5].ToString();
+        PlayerHP = PlayerMaxHP; EnemyHP = EnemyMaxHP;
+        TextManager.PlayerHPBar.maxValue = PlayerMaxHP; TextManager.EnemyHPBar.maxValue = EnemyMaxHP;
         TextManager.UpdateHPDialogue();
         TextManager.UpdateDialogue(TextManager.DialogueBox, $"{EnemyName} was encountered in the grass. What will {PlayerName} do?");
     }
@@ -71,8 +96,21 @@ public class BattleSystem : MonoBehaviour
     {
         ChangeButtonState(false);
         Debug.Log($"{PlayerName} acted on {EnemyName}.");
-        TextManager.UpdateDialogue(TextManager.DialogueBox, $"{PlayerName} played with the opposing {EnemyName}. +10 MR.");
-        EnemyMercy += 10;
+        if (EnemyArchetype == "neutral")
+        {
+            TextManager.UpdateDialogue(TextManager.DialogueBox, $"{PlayerName} played with the opposing {EnemyName}. +10 MERCY.");
+            EnemyMercy += 10;
+        }
+        else if (EnemyArchetype == "violent")
+        {
+            TextManager.UpdateDialogue(TextManager.DialogueBox, $"{PlayerName} played with the opposing {EnemyName}. {EnemyName} didn't care.");
+        }
+        else if (EnemyArchetype == "merciful")
+        {
+            TextManager.UpdateDialogue(TextManager.DialogueBox, $"{PlayerName} played with the opposing {EnemyName}. {EnemyName} loved it!. +20 MERCY.");
+            EnemyMercy += 20;
+        }
+        TextManager.UpdateHPDialogue();
         yield return new WaitForSeconds(DelayTime);
         if (EnemyMercy >= 100)
         {
@@ -96,8 +134,8 @@ public class BattleSystem : MonoBehaviour
             Debug.Log("Success.");
             TextManager.UpdateDialogue(TextManager.DialogueBox, $"{PlayerName} sprayed themself with a Healing Spray.");
             PlayerSprayTotal -= 1;
-            TextManager.UpdateDialogue(TextManager.ItemButtonText, $"H.Spray [{PlayerSprayTotal}]");
-            PlayerHP += 20;
+            TextManager.UpdateDialogue(TextManager.ItemButtonText, $"{PlayerSprayTotal}x Healing Spray");
+            PlayerHP += PlayerHealAmount;
             if (PlayerHP > PlayerMaxHP)
             {
                 PlayerHP = PlayerMaxHP;
